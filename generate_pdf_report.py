@@ -11,7 +11,7 @@ from reportlab.pdfgen import canvas
 class NumberedCanvas(canvas.Canvas):
     """
     Two-pass canvas to dynamically compute and display total page count:
-    'Page X of Y' on all pages except the cover page.
+    'Page X of Y' on all pages.
     """
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -36,18 +36,18 @@ class NumberedCanvas(canvas.Canvas):
 
         # Running Header (pages > 1)
         if self._pageNumber > 1:
-            self.drawString(54, letter[1] - 34, "LangGraph Data Analyst Agent — Architecture & Technical Specification")
+            self.drawString(50, letter[1] - 34, "LangGraph Data Analyst Agent — Architecture & Empirical Specification")
             self.setStrokeColor(colors.HexColor("#CBD5E1"))
             self.setLineWidth(0.75)
-            self.line(54, letter[1] - 40, letter[0] - 54, letter[1] - 40)
+            self.line(50, letter[1] - 40, letter[0] - 50, letter[1] - 40)
 
         # Running Footer (all pages)
         page_str = f"Page {self._pageNumber} of {total_pages}"
-        self.drawRightString(letter[0] - 54, 30, page_str)
-        self.drawString(54, 30, "Autonomous AI Engineering — Comprehensive System Architecture Document")
+        self.drawRightString(letter[0] - 50, 28, page_str)
+        self.drawString(50, 28, "Autonomous AI Engineering — Empirical Architecture Document (compare.py results)")
         self.setStrokeColor(colors.HexColor("#CBD5E1"))
         self.setLineWidth(0.75)
-        self.line(54, 42, letter[0] - 54, 42)
+        self.line(50, 38, letter[0] - 50, 38)
 
         self.restoreState()
 
@@ -56,10 +56,10 @@ def build_pdf(filename="Data_Analyst_Agent_Architecture_Report.pdf"):
     doc = SimpleDocTemplate(
         filename,
         pagesize=letter,
-        leftMargin=50,
-        rightMargin=50,
+        leftMargin=48,
+        rightMargin=48,
         topMargin=46,
-        bottomMargin=48
+        bottomMargin=46
     )
 
     styles = getSampleStyleSheet()
@@ -78,109 +78,98 @@ def build_pdf(filename="Data_Analyst_Agent_Architecture_Report.pdf"):
         'DocTitle',
         parent=styles['Normal'],
         fontName='Helvetica-Bold',
-        fontSize=21,
-        leading=25,
+        fontSize=20,
+        leading=24,
         textColor=PRIMARY,
-        spaceAfter=4
+        spaceAfter=3
     ))
     styles.add(ParagraphStyle(
         'DocSubtitle',
         parent=styles['Normal'],
         fontName='Helvetica',
-        fontSize=10.5,
-        leading=14,
+        fontSize=10,
+        leading=13.5,
         textColor=SECONDARY,
-        spaceAfter=10
+        spaceAfter=8
     ))
     styles.add(ParagraphStyle(
         'MetaBox',
         parent=styles['Normal'],
         fontName='Helvetica',
-        fontSize=8,
-        leading=11.5,
+        fontSize=7.5,
+        leading=11,
         textColor=TEXT_MUTED
     ))
     styles.add(ParagraphStyle(
         'SectionH1',
         parent=styles['Normal'],
         fontName='Helvetica-Bold',
-        fontSize=13,
-        leading=16,
+        fontSize=12,
+        leading=15,
         textColor=PRIMARY,
-        spaceBefore=10,
-        spaceAfter=5,
-        keepWithNext=True
-    ))
-    styles.add(ParagraphStyle(
-        'SectionH2',
-        parent=styles['Normal'],
-        fontName='Helvetica-Bold',
-        fontSize=10,
-        leading=13,
-        textColor=ACCENT,
-        spaceBefore=7,
-        spaceAfter=3,
+        spaceBefore=9,
+        spaceAfter=4,
         keepWithNext=True
     ))
     styles.add(ParagraphStyle(
         'BodyDark',
         parent=styles['Normal'],
         fontName='Helvetica',
-        fontSize=8.5,
-        leading=12,
+        fontSize=8,
+        leading=11.5,
         textColor=TEXT_DARK,
-        spaceAfter=5
+        spaceAfter=4
     ))
     styles.add(ParagraphStyle(
         'BodyDarkBold',
         parent=styles['Normal'],
         fontName='Helvetica-Bold',
-        fontSize=8.5,
-        leading=12,
+        fontSize=8,
+        leading=11.5,
         textColor=TEXT_DARK,
-        spaceAfter=4
+        spaceAfter=3
     ))
     styles.add(ParagraphStyle(
         'BulletText',
         parent=styles['Normal'],
         fontName='Helvetica',
-        fontSize=8.5,
-        leading=11.5,
+        fontSize=8,
+        leading=11,
         textColor=TEXT_DARK,
         leftIndent=12,
         firstLineIndent=-8,
-        spaceAfter=3
+        spaceAfter=2.5
     ))
     styles.add(ParagraphStyle(
         'CodeSnippet',
         parent=styles['Normal'],
         fontName='Courier',
-        fontSize=7.5,
-        leading=10,
+        fontSize=7,
+        leading=9.5,
         textColor=colors.HexColor("#0F172A")
     ))
     styles.add(ParagraphStyle(
         'CalloutText',
         parent=styles['Normal'],
         fontName='Helvetica',
-        fontSize=8,
-        leading=11,
+        fontSize=7.5,
+        leading=10.5,
         textColor=colors.HexColor("#1E3A8A")
     ))
     styles.add(ParagraphStyle(
         'TableHead',
         parent=styles['Normal'],
         fontName='Helvetica-Bold',
-        fontSize=8,
-        leading=10.5,
+        fontSize=7.5,
+        leading=10,
         textColor=colors.white
     ))
     styles.add(ParagraphStyle(
         'TableCell',
         parent=styles['Normal'],
         fontName='Helvetica',
-        fontSize=7.5,
-        leading=10,
+        fontSize=7,
+        leading=9.5,
         textColor=TEXT_DARK
     ))
 
@@ -189,8 +178,8 @@ def build_pdf(filename="Data_Analyst_Agent_Architecture_Report.pdf"):
     # =========================================================================
     # PAGE 1: TITLE, EXECUTIVE SUMMARY & END-TO-END ARCHITECTURE
     # =========================================================================
-    story.append(Paragraph("Data Analyst Agent — Full Architectural & Technical Specification", styles['DocTitle']))
-    story.append(Paragraph("Autonomous Self-Correcting Analytics: LangGraph State Machine, ReAct Tool Calling, Heuristic Fix Loops & Streamlit UI", styles['DocSubtitle']))
+    story.append(Paragraph("Data Analyst Agent — Full Architectural & Empirical Specification", styles['DocTitle']))
+    story.append(Paragraph("Head-to-Head Benchmark: ReAct Tool Calling vs. Fixed Pipeline, Heuristic Fix Loops & Sandboxed Execution", styles['DocSubtitle']))
 
     meta_table_data = [
         [
@@ -202,19 +191,19 @@ def build_pdf(filename="Data_Analyst_Agent_Architecture_Report.pdf"):
             Paragraph("<b>LLM Model:</b> Gemini 3.5 Flash Lite via ChatGoogleGenerativeAI", styles['MetaBox'])
         ]
     ]
-    meta_table = Table(meta_table_data, colWidths=[250, 262])
+    meta_table = Table(meta_table_data, colWidths=[250, 266])
     meta_table.setStyle(TableStyle([
         ('BACKGROUND', (0,0), (-1,-1), BG_LIGHT),
         ('BOX', (0,0), (-1,-1), 1, BORDER_LIGHT),
         ('INNERGRID', (0,0), (-1,-1), 0.5, BORDER_LIGHT),
-        ('TOPPADDING', (0,0), (-1,-1), 4),
-        ('BOTTOMPADDING', (0,0), (-1,-1), 4),
+        ('TOPPADDING', (0,0), (-1,-1), 3),
+        ('BOTTOMPADDING', (0,0), (-1,-1), 3),
         ('LEFTPADDING', (0,0), (-1,-1), 6),
         ('RIGHTPADDING', (0,0), (-1,-1), 6),
     ]))
     story.append(meta_table)
-    story.append(Spacer(1, 6))
-    story.append(HRFlowable(width="100%", thickness=1.5, color=ACCENT, spaceBefore=2, spaceAfter=6))
+    story.append(Spacer(1, 4))
+    story.append(HRFlowable(width="100%", thickness=1.5, color=ACCENT, spaceBefore=2, spaceAfter=5))
 
     story.append(Paragraph("1. Executive Overview & Design Philosophy", styles['SectionH1']))
     story.append(Paragraph(
@@ -222,13 +211,13 @@ def build_pdf(filename="Data_Analyst_Agent_Architecture_Report.pdf"):
         styles['BodyDark']
     ))
     story.append(Paragraph(
-        "This project engineers an <b>autonomous, self-correcting Data Analyst Agent</b> built upon a directed cyclic graph (<b>LangGraph</b>). Rather than executing a blind one-shot generation, the agent operates through an iterative cognitive cycle: <b>Inspection &rarr; ReAct Exploration &rarr; Sandboxed Execution &rarr; Self-Reflective Fix Loops &rarr; Plain-English Synthesis</b>. The agent achieves 100% test accuracy across standard and complex tabular benchmarks.",
+        "This project engineers an <b>autonomous, self-correcting Data Analyst Agent</b> built upon a directed cyclic graph (<b>LangGraph</b>). Rather than executing a blind one-shot generation, the agent supports two switchable architectures (<b>USE_TOOLS=1</b> for a dynamic ReAct tool loop and <b>USE_TOOLS=0</b> for the original fixed pipeline). The agent operates through an iterative cognitive cycle: <b>Inspection &rarr; ReAct / Direct Generation &rarr; Sandboxed Execution &rarr; Self-Reflective Fix Loops &rarr; Plain-English Synthesis</b>.",
         styles['BodyDark']
     ))
 
     story.append(Paragraph("2. End-to-End System Architecture", styles['SectionH1']))
     story.append(Paragraph(
-        "The system coordinates state transitions across 5 core nodes and 1 conditional router, wrapped in a comprehensive telemetry layer:",
+        "The system coordinates state transitions across 5 core nodes and 1 conditional router, wrapped in a telemetry layer:",
         styles['BodyDark']
     ))
 
@@ -237,12 +226,12 @@ def build_pdf(filename="Data_Analyst_Agent_Architecture_Report.pdf"):
         [
             Paragraph("<b>START</b>", styles['TableCell']),
             Paragraph("<b>inspect_node</b>", styles['TableCell']),
-            Paragraph("Reads target CSV via pandas. Computes structural summary (rows, columns, dtypes, null counts, head sample). Initializes execution state: <code>retries=0, error='', output='', history=[]</code>. Sets tool context path.", styles['TableCell'])
+            Paragraph("Reads target CSV via pandas. Computes structural summary (rows, columns, dtypes, null counts, head sample). Initializes execution state: <code>retries=0, error='', output='', history=[], tool_calls=0</code>. Sets tool context path.", styles['TableCell'])
         ],
         [
             Paragraph("<b>EXPLORE / GEN</b>", styles['TableCell']),
             Paragraph("<b>generate_node</b>", styles['TableCell']),
-            Paragraph("Binds LangChain tools (<code>get_dataframe_summary</code>, <code>get_sample_rows</code>). Runs internal ReAct loop enabling the model to inspect schema and sample rows dynamically before emitting pure pandas code.", styles['TableCell'])
+            Paragraph("If <code>USE_TOOLS=1</code>: Binds LangChain tools (<code>get_dataframe_summary</code>, <code>get_sample_rows</code>) via <code>bind_tools</code> in an internal ReAct loop. If <code>USE_TOOLS=0</code>: Emits pandas code via direct prompt without tool calls.", styles['TableCell'])
         ],
         [
             Paragraph("<b>EXECUTE</b>", styles['TableCell']),
@@ -257,7 +246,7 @@ def build_pdf(filename="Data_Analyst_Agent_Architecture_Report.pdf"):
         [
             Paragraph("<b>REFINE</b>", styles['TableCell']),
             Paragraph("<b>fix_node</b>", styles['TableCell']),
-            Paragraph("Appends failed code + error to state <code>history</code>. Re-injects all prior failures into prompt with strict 'MUST NOT BE REPEATED' directives. Provides tools for data re-inspection. Increments <code>retries + 1</code>.", styles['TableCell'])
+            Paragraph("Formats prior attempts into an explicit 'MUST NOT BE REPEATED' block (excluding the latest failure, which appears under 'Your latest code'). Increments <code>retries + 1</code>. Supports tools in mode 1.", styles['TableCell'])
         ],
         [
             Paragraph("<b>SYNTHESIZE</b>", styles['TableCell']),
@@ -265,14 +254,14 @@ def build_pdf(filename="Data_Analyst_Agent_Architecture_Report.pdf"):
             Paragraph("If code executed cleanly, synthesizes raw stdout into concise 1–2 sentence analytical answers. If retries were exhausted, delivers an honest diagnostic message detailing the final error.", styles['TableCell'])
         ]
     ]
-    t_arch = Table(arch_flow, colWidths=[65, 115, 332])
+    t_arch = Table(arch_flow, colWidths=[65, 115, 336])
     t_arch.setStyle(TableStyle([
         ('BACKGROUND', (0,0), (-1,0), PRIMARY),
         ('BOX', (0,0), (-1,-1), 1, BORDER_LIGHT),
         ('INNERGRID', (0,0), (-1,-1), 0.5, BORDER_LIGHT),
         ('ROWBACKGROUNDS', (0,1), (-1,-1), [colors.white, BG_LIGHT]),
-        ('TOPPADDING', (0,0), (-1,-1), 3.5),
-        ('BOTTOMPADDING', (0,0), (-1,-1), 3.5),
+        ('TOPPADDING', (0,0), (-1,-1), 3),
+        ('BOTTOMPADDING', (0,0), (-1,-1), 3),
         ('LEFTPADDING', (0,0), (-1,-1), 5),
         ('RIGHTPADDING', (0,0), (-1,-1), 5),
     ]))
@@ -299,16 +288,17 @@ def build_pdf(filename="Data_Analyst_Agent_Architecture_Report.pdf"):
     error: str         # Captured traceback / stderr or semantic validation error
     retries: int       # Monotonically increasing attempt counter (0 to 3)
     answer: str        # Final synthesized natural language explanation
-    history: list      # Chronological failed attempts: [{"code": str, "error": str}, ...]"""
+    history: list      # Chronological failed attempts: [{"code": str, "error": str}, ...]
+    tool_calls: int    # Total count of tool calls executed during this run"""
 
-    t_code = Table([[Paragraph(code_state.replace("\n", "<br/>").replace(" ", "&nbsp;"), styles['CodeSnippet'])]], colWidths=[512])
+    t_code = Table([[Paragraph(code_state.replace("\n", "<br/>").replace(" ", "&nbsp;"), styles['CodeSnippet'])]], colWidths=[516])
     t_code.setStyle(TableStyle([
         ('BACKGROUND', (0,0), (-1,-1), BG_LIGHT),
         ('BOX', (0,0), (-1,-1), 1, BORDER_LIGHT),
-        ('PADDING', (0,0), (-1,-1), 5),
+        ('PADDING', (0,0), (-1,-1), 4),
     ]))
     story.append(t_code)
-    story.append(Spacer(1, 8))
+    story.append(Spacer(1, 6))
 
     story.append(Paragraph("4. The Evolution & Engineering of the Smarter Fix Loop", styles['SectionH1']))
     story.append(Paragraph(
@@ -317,24 +307,24 @@ def build_pdf(filename="Data_Analyst_Agent_Architecture_Report.pdf"):
     ))
     story.append(Paragraph("<b>Key Upgrades Implemented in agent.py:</b>", styles['BodyDarkBold']))
 
-    story.append(Paragraph("&bull; <b>Persistent History Accumulation:</b> Every failed code snippet and its corresponding error message is recorded in <code>state['history']</code>. In <code>fix_node</code>, the complete sequence of past failures is formatted into an explicit section titled <i>'The following fixes have already been tried and MUST NOT be repeated'</i>. This breaks regenerative loops.", styles['BulletText']))
+    story.append(Paragraph("&bull; <b>Persistent History Accumulation & Deduplication:</b> Every failed code snippet and its corresponding error message is recorded in <code>state['history']</code>. In <code>fix_node</code>, prior attempts (before the current failure) are formatted into an explicit section titled <i>'The following fixes have already been tried and MUST NOT be repeated'</i>, while the current error appears cleanly under 'Your latest code'.", styles['BulletText']))
     story.append(Paragraph("&bull; <b>Semantic Stale-Error Detection (<code>_last_line</code>):</b> Full tracebacks vary from run to run due to temporary file paths, line offsets, and system memory addresses. Comparing full tracebacks fails to catch stuck loops. We introduced an extraction helper that parses only the final non-empty line (the core exception class and message, e.g., <code>KeyError: 'revenue'</code>).", styles['BulletText']))
     story.append(Paragraph("&bull; <b>Early Short-Circuiting in <code>route()</code>:</b> If the current error's exception message matches the previous attempt's error message, the router terminates the retry loop immediately and routes to <code>explain_node</code>, preventing wasted tokens, API costs, and latency.", styles['BulletText']))
 
-    callout_text = "<b>Engineering Design Note:</b> The <code>_last_line</code> heuristic eliminates redundant LLM retries when an identical exception message occurs consecutively. In empirical testing, identical consecutive exception signatures indicate that the model is oscillating without making progress. Terminating the cycle early conserves tokens and reduces overall execution latency on failure cases."
-    t_callout = Table([[Paragraph(callout_text, styles['CalloutText'])]], colWidths=[512])
+    callout_text = "<b>Engineering Design Rationale:</b> The <code>_last_line</code> heuristic eliminates redundant LLM retries when an identical exception message occurs consecutively. In empirical testing, identical consecutive exception signatures indicate that the model is oscillating without making progress. Terminating the cycle early conserves tokens and reduces overall execution latency on failure cases."
+    t_callout = Table([[Paragraph(callout_text, styles['CalloutText'])]], colWidths=[516])
     t_callout.setStyle(TableStyle([
         ('BACKGROUND', (0,0), (-1,-1), colors.HexColor("#EFF6FF")),
         ('BOX', (0,0), (-1,-1), 1, colors.HexColor("#93C5FD")),
-        ('PADDING', (0,0), (-1,-1), 6),
+        ('PADDING', (0,0), (-1,-1), 5),
     ]))
     story.append(t_callout)
-    story.append(Spacer(1, 8))
+    story.append(Spacer(1, 6))
 
-    story.append(Paragraph("<b>Heuristic Failure Mode Analysis (Interview Talking Point):</b>", styles['BodyDarkBold']))
+    story.append(Paragraph("<b>Heuristic Boundary Analysis (Interview FAQ):</b>", styles['BodyDarkBold']))
     story.append(Paragraph(
         "1. <b>Stopping too early:</b> If Attempt 1 converts <code>df['Age']</code> to float and fails with <code>ValueError</code>, and Attempt 2 fixes Age but fails on <code>df['Fare']</code> with the same <code>ValueError</code>, the router stops despite progress.<br/>"
-        "2. <b>Failing to stop:</b> If the error message embeds changing values (e.g. <code>KeyError: 'Rev'</code> &rarr; <code>KeyError: 'rev'</code>), the strings differ and all 3 retries are burned.<br/>"
+        "2. <b>Failing to stop:</b> If the error message embeds changing values (e.g. <code>KeyError: 'Rev'</code> &rarr; <code>KeyError: 'rev'</code>), the strings differ and retries continue.<br/>"
         "3. <b>Unclassifiable errors:</b> The agent cannot distinguish a simple syntax typo (fixable) from an underlying data schema impossibility (unfixable without additional data).",
         styles['BodyDark']
     ))
@@ -347,7 +337,7 @@ def build_pdf(filename="Data_Analyst_Agent_Architecture_Report.pdf"):
     # =========================================================================
     story.append(Paragraph("5. ReAct Tool Calling Architecture (tools.py & agent.py)", styles['SectionH1']))
     story.append(Paragraph(
-        "A critical milestone was transitioning the agent from passive prompt descriptions into <b>active, model-driven tool execution</b>. Previously, tool descriptions were simply injected into prompt text. We upgraded the system to use official LangChain Core <code>@tool</code> decorators and API-level tool binding:",
+        "A critical milestone was transitioning the agent from passive prompt descriptions into <b>active, model-driven tool execution</b>. We implemented official LangChain Core <code>@tool</code> decorators and API-level tool binding:",
         styles['BodyDark']
     ))
 
@@ -364,22 +354,22 @@ def build_pdf(filename="Data_Analyst_Agent_Architecture_Report.pdf"):
             Paragraph("Outputs the first N rows as formatted text. Allows the model to inspect actual value formatting (e.g., detecting currency symbols, date formats, or dirty whitespace).", styles['TableCell'])
         ]
     ]
-    t_tools = Table(tools_spec, colWidths=[125, 95, 292])
+    t_tools = Table(tools_spec, colWidths=[125, 95, 296])
     t_tools.setStyle(TableStyle([
         ('BACKGROUND', (0,0), (-1,0), PRIMARY),
         ('BOX', (0,0), (-1,-1), 1, BORDER_LIGHT),
         ('INNERGRID', (0,0), (-1,-1), 0.5, BORDER_LIGHT),
         ('ROWBACKGROUNDS', (0,1), (-1,-1), [colors.white, BG_LIGHT]),
-        ('TOPPADDING', (0,0), (-1,-1), 3.5),
-        ('BOTTOMPADDING', (0,0), (-1,-1), 3.5),
+        ('TOPPADDING', (0,0), (-1,-1), 3),
+        ('BOTTOMPADDING', (0,0), (-1,-1), 3),
         ('LEFTPADDING', (0,0), (-1,-1), 5),
         ('RIGHTPADDING', (0,0), (-1,-1), 5),
     ]))
     story.append(t_tools)
-    story.append(Spacer(1, 5))
+    story.append(Spacer(1, 4))
 
     story.append(Paragraph(
-        "<b>The <code>_run_tool_loop</code> Execution Engine:</b> In <code>generate_node</code> and <code>fix_node</code>, the LLM is initialized via <code>get_chat_llm().bind_tools(ANALYST_TOOLS)</code>. When invoked, Gemini returns an <code>AIMessage</code> containing structured <code>tool_calls</code>. The engine intercepts these calls, executes the local Python tool function, wraps results in a <code>ToolMessage</code>, and appends them back to the message thread. The loop cycles iteratively (up to 5 rounds) until the model satisfies its information requirements and outputs the final code snippet. We also enhanced <code>clean_code()</code> to handle list-of-block outputs natively.",
+        "<b>The <code>_run_tool_loop</code> Execution Engine:</b> In <code>generate_node</code> and <code>fix_node</code> when <code>USE_TOOLS=1</code>, the LLM is initialized via <code>get_chat_llm().bind_tools(ANALYST_TOOLS)</code>. When invoked, Gemini returns an <code>AIMessage</code> containing structured <code>tool_calls</code>. The engine intercepts these calls, executes the local Python tool function, wraps results in a <code>ToolMessage</code>, and appends them back to the message thread. The loop cycles iteratively (up to 5 rounds) until the model satisfies its information requirements and outputs the final code snippet. We also enhanced <code>clean_code()</code> to handle list-of-block outputs natively.",
         styles['BodyDark']
     ))
 
@@ -410,7 +400,7 @@ def build_pdf(filename="Data_Analyst_Agent_Architecture_Report.pdf"):
     # =========================================================================
     story.append(Paragraph("8. Telemetry, Metrics & Observability (logger.py & _LoggedApp)", styles['SectionH1']))
     story.append(Paragraph(
-        "To ensure production observability, the compiled LangGraph application is wrapped in a custom decorator class <code>_LoggedApp</code>. Every invocation records execution metrics to <code>logs/runs.csv</code> without modifying node logic:",
+        "To ensure production observability, the compiled LangGraph application is wrapped in a custom decorator class <code>_LoggedApp</code>. Every invocation records execution metrics to <code>logs/runs.csv</code> with automatic header migration if the 'mode' column is missing:",
         styles['BodyDark']
     ))
 
@@ -418,80 +408,85 @@ def build_pdf(filename="Data_Analyst_Agent_Architecture_Report.pdf"):
         [Paragraph("<b>Field Name</b>", styles['TableHead']), Paragraph("<b>Data Type</b>", styles['TableHead']), Paragraph("<b>Telemetry & Diagnostic Purpose</b>", styles['TableHead'])],
         [Paragraph("<b>timestamp</b>", styles['TableCell']), Paragraph("ISO 8601 UTC", styles['TableCell']), Paragraph("Chronological indexing and audit trail for run history.", styles['TableCell'])],
         [Paragraph("<b>model</b>", styles['TableCell']), Paragraph("string", styles['TableCell']), Paragraph("Tracks model identifier (gemini-3.5-flash-lite) for version benchmarking.", styles['TableCell'])],
+        [Paragraph("<b>mode</b>", styles['TableCell']), Paragraph("string (tools/fixed)", styles['TableCell']), Paragraph("Records execution mode determined by the USE_TOOLS environment variable.", styles['TableCell'])],
         [Paragraph("<b>question</b>", styles['TableCell']), Paragraph("string", styles['TableCell']), Paragraph("Records exact user prompt to evaluate query complexity patterns.", styles['TableCell'])],
         [Paragraph("<b>retries</b>", styles['TableCell']), Paragraph("integer (0-3)", styles['TableCell']), Paragraph("Measures cognitive load and self-correction frequency.", styles['TableCell'])],
         [Paragraph("<b>seconds</b>", styles['TableCell']), Paragraph("float", styles['TableCell']), Paragraph("High-resolution latency benchmarking via <code>time.perf_counter()</code>.", styles['TableCell'])],
         [Paragraph("<b>had_error</b>", styles['TableCell']), Paragraph("binary (0/1)", styles['TableCell']), Paragraph("Failure tracking flag indicating whether retries were exhausted.", styles['TableCell'])]
     ]
-    t_telem = Table(telemetry_spec, colWidths=[90, 85, 337])
+    t_telem = Table(telemetry_spec, colWidths=[80, 80, 356])
     t_telem.setStyle(TableStyle([
         ('BACKGROUND', (0,0), (-1,0), PRIMARY),
         ('BOX', (0,0), (-1,-1), 1, BORDER_LIGHT),
         ('INNERGRID', (0,0), (-1,-1), 0.5, BORDER_LIGHT),
         ('ROWBACKGROUNDS', (0,1), (-1,-1), [colors.white, BG_LIGHT]),
-        ('TOPPADDING', (0,0), (-1,-1), 3),
-        ('BOTTOMPADDING', (0,0), (-1,-1), 3),
+        ('TOPPADDING', (0,0), (-1,-1), 2.5),
+        ('BOTTOMPADDING', (0,0), (-1,-1), 2.5),
         ('LEFTPADDING', (0,0), (-1,-1), 5),
         ('RIGHTPADDING', (0,0), (-1,-1), 5),
     ]))
     story.append(t_telem)
-    story.append(Spacer(1, 6))
+    story.append(Spacer(1, 4))
 
-    story.append(Paragraph("9. Comprehensive Evaluation Suite & Benchmark Results", styles['SectionH1']))
-    eval_spec = [
-        [Paragraph("<b>Evaluation Suite</b>", styles['TableHead']), Paragraph("<b>Dataset Scope</b>", styles['TableHead']), Paragraph("<b>Test Nature & Complexity</b>", styles['TableHead']), Paragraph("<b>Benchmark Score</b>", styles['TableHead'])],
+    story.append(Paragraph("9. Empirical Head-to-Head Benchmark: Tools vs. Fixed Pipeline", styles['SectionH1']))
+    story.append(Paragraph(
+        "Using <code>compare.py</code>, both modes were tested across 46 total runs on identical questions in basic, hard, and titanic suites. Raw telemetry is saved to <code>compare_results.csv</code> and <code>compare_results.txt</code>:",
+        styles['BodyDark']
+    ))
+
+    comp_spec = [
+        [Paragraph("<b>Mode (USE_TOOLS)</b>", styles['TableHead']), Paragraph("<b>Accuracy</b>", styles['TableHead']), Paragraph("<b>Mean Latency</b>", styles['TableHead']), Paragraph("<b>Median Latency</b>", styles['TableHead']), Paragraph("<b>Mean Retries</b>", styles['TableHead']), Paragraph("<b>Mean Tools</b>", styles['TableHead'])],
         [
-            Paragraph("<b>eval.py</b>", styles['TableCell']),
-            Paragraph("data/sales.csv (8 rows)", styles['TableCell']),
-            Paragraph("Baseline lookups: total orders, total revenue, product summaries, date parsing.", styles['TableCell']),
-            Paragraph("<b>9 / 9 (100%)</b>", styles['TableCell'])
+            Paragraph("<b>fixed</b> (USE_TOOLS=0)", styles['TableCell']),
+            Paragraph("23/23 (100.0%)", styles['TableCell']),
+            Paragraph("8.00s", styles['TableCell']),
+            Paragraph("<b>2.83s</b>", styles['TableCell']),
+            Paragraph("0.00", styles['TableCell']),
+            Paragraph("0.00", styles['TableCell'])
         ],
         [
-            Paragraph("<b>eval_hard.py</b>", styles['TableCell']),
-            Paragraph("data/sales.csv (8 rows)", styles['TableCell']),
-            Paragraph("Multi-filter conditions: orders > 3, lowest revenue region, multi-region phone aggregations.", styles['TableCell']),
-            Paragraph("<b>4 / 4 (100%)</b>", styles['TableCell'])
-        ],
-        [
-            Paragraph("<b>eval_titanic.py</b>", styles['TableCell']),
-            Paragraph("data/titanic.csv (891 rows)", styles['TableCell']),
-            Paragraph("Dynamic ground truth via pandas: survivor counts, missing ages, class averages, survival % by gender. Evaluated within 0.5% numerical tolerance.", styles['TableCell']),
-            Paragraph("<b>10 / 10 (100%)</b>", styles['TableCell'])
+            Paragraph("<b>tools</b> (USE_TOOLS=1)", styles['TableCell']),
+            Paragraph("23/23 (100.0%)", styles['TableCell']),
+            Paragraph("7.08s", styles['TableCell']),
+            Paragraph("4.80s", styles['TableCell']),
+            Paragraph("0.00", styles['TableCell']),
+            Paragraph("1.00", styles['TableCell'])
         ]
     ]
-    t_eval = Table(eval_spec, colWidths=[90, 110, 222, 90])
-    t_eval.setStyle(TableStyle([
+    t_comp = Table(comp_spec, colWidths=[105, 80, 80, 80, 85, 86])
+    t_comp.setStyle(TableStyle([
         ('BACKGROUND', (0,0), (-1,0), PRIMARY),
         ('BOX', (0,0), (-1,-1), 1, BORDER_LIGHT),
         ('INNERGRID', (0,0), (-1,-1), 0.5, BORDER_LIGHT),
         ('ROWBACKGROUNDS', (0,1), (-1,-1), [colors.white, BG_LIGHT]),
-        ('TOPPADDING', (0,0), (-1,-1), 3),
-        ('BOTTOMPADDING', (0,0), (-1,-1), 3),
-        ('LEFTPADDING', (0,0), (-1,-1), 5),
-        ('RIGHTPADDING', (0,0), (-1,-1), 5),
+        ('TOPPADDING', (0,0), (-1,-1), 2.5),
+        ('BOTTOMPADDING', (0,0), (-1,-1), 2.5),
+        ('LEFTPADDING', (0,0), (-1,-1), 4),
+        ('RIGHTPADDING', (0,0), (-1,-1), 4),
     ]))
-    story.append(t_eval)
-    story.append(Spacer(1, 6))
+    story.append(t_comp)
+    story.append(Spacer(1, 3))
+
+    story.append(Paragraph(
+        "<b>Empirical Takeaway:</b> Accuracy was identical across clean benchmarks (100% in both modes). Fixed mode had lower median latency (2.83s vs. 4.80s) because it avoids the round-trip overhead of tool execution. In tools mode, the agent systematically executed 1 inspection tool call before generating code on 100% of queries.<br/>"
+        "<b>Messy Data Benchmark (eval_messy.py on data/messy.csv):</b> Both modes achieved 4/5 (80.0%) accuracy. Both parsed currency strings ($1,200) and space-padded numbers cleanly, but both failed an un-stripped whitespace category filter, proving neither mode replaces explicit data cleaning.",
+        styles['BodyDark']
+    ))
 
     story.append(Paragraph("10. Architectural Defensibility & Interview FAQ", styles['SectionH1']))
     story.append(Paragraph("<b>Q1: Why doesn't this system use a LangGraph Checkpointer (MemorySaver / SqliteSaver)?</b>", styles['BodyDarkBold']))
     story.append(Paragraph(
-        "<b>Answer:</b> Checkpointers are designed for state persistence across independent invocations—specifically multi-turn conversational follow-ups (keyed by <code>thread_id</code>), distributed crash recovery, or Human-in-the-Loop (HITL) pause/resume flows (<code>interrupt_before</code>). Our agent executes <b>atomic analytical queries</b>: state is passed and maintained in memory across nodes during a single <code>app.invoke()</code> run. Adding a checkpointer would introduce database overhead without functional benefit for atomic runs.",
+        "<b>Answer:</b> Checkpointers are designed for multi-turn conversational follow-ups (keyed by <code>thread_id</code>), distributed crash recovery, or Human-in-the-Loop pause/resume flows (<code>interrupt_before</code>). Our agent executes <b>atomic analytical queries</b>: state is passed in-memory across nodes during a single <code>app.invoke()</code> run. Adding a checkpointer would introduce database overhead without functional benefit for atomic runs.",
         styles['BodyDark']
     ))
     story.append(Paragraph("<b>Q2: How does the agent handle messy real-world data and unanswerable questions?</b>", styles['BodyDarkBold']))
     story.append(Paragraph(
-        "<b>Answer:</b> 1) <i>Dirty formats:</i> Tools like <code>get_sample_rows</code> let the model spot string currency signs (<code>$1,200</code>) or whitespace before generating code; if naive arithmetic fails, the fix loop catches <code>TypeError</code> and cleans the series. 2) <i>Unanswerable questions:</i> If a requested column does not exist (e.g. churn rate), the model encounters <code>KeyError</code>. If repeated, the <code>_last_line</code> stale-error router short-circuits retries and routes to <code>explain_node</code>, delivering a clean explanation rather than crashing.",
+        "<b>Answer:</b> 1) <i>Dirty formats:</i> Tools like <code>get_sample_rows</code> let the model spot string currency signs ($1,200) before generating code; if naive arithmetic fails, the fix loop catches <code>TypeError</code> and cleans the series. 2) <i>Unanswerable questions:</i> If a requested column does not exist, the model encounters <code>KeyError</code>. If repeated, the <code>_last_line</code> router short-circuits retries and routes to <code>explain_node</code>, delivering a clean explanation rather than crashing.",
         styles['BodyDark']
     ))
-    story.append(Paragraph("<b>Q3: How does your tool integration differ from basic prompt engineering?</b>", styles['BodyDarkBold']))
-    story.append(Paragraph(
-        "<b>Answer:</b> We utilize LangChain Core <code>@tool</code> schemas bound directly into the Gemini model API via <code>bind_tools</code>. The agent executes an internal ReAct loop: Gemini emits structured tool-call requests, the runner executes them locally, and <code>ToolMessage</code> responses are fed back into the context before final code is generated. This is true model-driven autonomy, not static text prompting.",
-        styles['BodyDark']
-    ))
-    story.append(Spacer(1, 6))
+    story.append(Spacer(1, 4))
 
-    story.append(HRFlowable(width="100%", thickness=1, color=BORDER_LIGHT, spaceBefore=2, spaceAfter=5))
+    story.append(HRFlowable(width="100%", thickness=1, color=BORDER_LIGHT, spaceBefore=2, spaceAfter=4))
     story.append(Paragraph(
         "<i>Report generated for portfolio review, technical due diligence, and system documentation. Source code, evaluation suites, and commit logs maintained at github.com/Premsagar320/data-analyst-agent.</i>",
         styles['MetaBox']

@@ -1,0 +1,47 @@
+suite,question,mode,passed,retries,seconds,tool_calls
+basic,How many orders are there in total?,fixed,1,0,2.355,0
+basic,How many orders are there in total?,tools,1,0,4.998,1
+basic,Which region has the highest total revenue? Revenue is quantity times price.,fixed,1,0,2.682,0
+basic,Which region has the highest total revenue? Revenue is quantity times price.,tools,1,0,21.063,1
+basic,What is the total revenue across all orders? Revenue is quantity times price.,fixed,1,0,7.702,0
+basic,What is the total revenue across all orders? Revenue is quantity times price.,tools,1,0,4.039,1
+basic,Which product has the highest total revenue? Revenue is quantity times price.,fixed,1,0,2.397,0
+basic,Which product has the highest total revenue? Revenue is quantity times price.,tools,1,0,3.861,1
+basic,What is the average quantity per order?,fixed,1,0,3.41,0
+basic,What is the average quantity per order?,tools,1,0,3.679,1
+basic,How many orders came from the East region?,fixed,1,0,3.645,0
+basic,How many orders came from the East region?,tools,1,0,14.577,1
+basic,What is the total revenue for the North region? Revenue is quantity times price.,fixed,1,0,33.234,0
+basic,What is the total revenue for the North region? Revenue is quantity times price.,tools,1,0,3.654,1
+basic,What is the total revenue in March 2026? Revenue is quantity times price.,fixed,1,0,2.669,0
+basic,What is the total revenue in March 2026? Revenue is quantity times price.,tools,1,0,13.942,1
+basic,What is the highest price in the data?,fixed,1,0,9.665,0
+basic,What is the highest price in the data?,tools,1,0,5.938,1
+hard,How many orders have quantity greater than 3?,fixed,1,0,2.982,0
+hard,How many orders have quantity greater than 3?,tools,1,0,4.416,1
+hard,Which region has the lowest total revenue? Revenue is quantity times price.,fixed,1,0,2.376,0
+hard,Which region has the lowest total revenue? Revenue is quantity times price.,tools,1,0,3.758,1
+hard,What is the average revenue per order in the South region? Revenue is quantity times price.,fixed,1,0,3.737,0
+hard,What is the average revenue per order in the South region? Revenue is quantity times price.,tools,1,0,8.759,1
+hard,What is the total revenue from Phone orders in the North and South regions together? Revenue is quantity times price.,fixed,1,0,36.982,0
+hard,What is the total revenue from Phone orders in the North and South regions together? Revenue is quantity times price.,tools,1,0,4.367,1
+titanic,How many passengers survived?,fixed,1,0,2.378,0
+titanic,How many passengers survived?,tools,1,0,3.649,1
+titanic,What is the average age of the passengers?,fixed,1,0,6.538,0
+titanic,What is the average age of the passengers?,tools,1,0,12.596,1
+titanic,How many passengers have a missing Age value?,fixed,1,0,2.788,0
+titanic,How many passengers have a missing Age value?,tools,1,0,5.793,1
+titanic,What percentage of female passengers survived?,fixed,1,0,2.832,0
+titanic,What percentage of female passengers survived?,tools,1,0,3.832,1
+titanic,What percentage of male passengers survived?,fixed,1,0,2.603,0
+titanic,What percentage of male passengers survived?,tools,1,0,5.045,1
+titanic,How many passengers are in third class?,fixed,1,0,2.096,0
+titanic,How many passengers are in third class?,tools,1,0,11.821,1
+titanic,How many passengers embarked from Southampton (S)?,fixed,1,0,32.998,0
+titanic,How many passengers embarked from Southampton (S)?,tools,1,0,3.988,1
+titanic,How many passengers have a missing Cabin value?,fixed,1,0,2.642,0
+titanic,How many passengers have a missing Cabin value?,tools,1,0,4.804,1
+titanic,What is the age of the oldest passenger?,fixed,1,0,12.822,0
+titanic,What is the age of the oldest passenger?,tools,1,0,10.374,1
+titanic,What is the average fare paid by first class passengers?,fixed,1,0,2.364,0
+titanic,What is the average fare paid by first class passengers?,tools,1,0,3.97,1
