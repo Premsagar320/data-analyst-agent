@@ -1,0 +1,36 @@
+
+======================================================================
+RUNNING MESSY DATA EVAL — MODE: TOOLS MODE (REACT) (USE_TOOLS=1)
+======================================================================
+[PASS] retries=0 | 4.80s | What is the total quantity of items ordered across all products?
+[PASS] retries=0 | 4.91s | What is the total revenue across all orders? Revenue is quantity times price.
+[PASS] retries=0 | 6.64s | How many orders have a missing or non-numeric rating?
+[FAIL] retries=0 | 7.55s | What is the average price of products in the Electronics category?
+   expected: 665.8947368421053
+   got:      718.875
+[PASS] retries=0 | 4.05s | What is the total quantity of Laptop orders?
+
+Score: 4/5 | Total Retries: 0 | Repair Loop Triggered: False
+
+======================================================================
+RUNNING MESSY DATA EVAL — MODE: FIXED PIPELINE MODE (USE_TOOLS=0)
+======================================================================
+[PASS] retries=0 | 7.89s | What is the total quantity of items ordered across all products?
+[llm] busy, retrying in 10s (attempt 1/6)
+[llm] busy, retrying in 20s (attempt 2/6)
+[PASS] retries=0 | 33.68s | What is the total revenue across all orders? Revenue is quantity times price.
+[PASS] retries=0 | 2.73s | How many orders have a missing or non-numeric rating?
+[FAIL] retries=0 | 3.52s | What is the average price of products in the Electronics category?
+   expected: 665.8947368421053
+   got:      718.875
+[PASS] retries=0 | 3.03s | What is the total quantity of Laptop orders?
+
+Score: 4/5 | Total Retries: 0 | Repair Loop Triggered: False
+
+======================================================================
+MESSY EVALUATION SUMMARY:
+======================================================================
+Tools Mode: 4/5 passed, avg 5.59s, 0 retries across questions.
+  -> No retries needed (clean first attempt).
+Fixed Mode: 4/5 passed, avg 10.17s, 0 retries across questions.
+  -> No retries needed (clean first attempt).

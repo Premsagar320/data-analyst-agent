@@ -1,0 +1,31 @@
+order_id,product,category,quantity,price,rating,city
+1,Laptop, Electronics , 2 ,"$1,200.00",4.5,New York
+2,Phone,Electronics, 5 ,"$800.00",4.0,Los Angeles
+3,Tablet, Electronics , 1 ,"$350.50",missing,Chicago
+4,Headphones,Accessories, 4 ,"$45.00",4.8,Houston
+5,Monitor, Electronics , 2 ,"$250.00",N/A,Phoenix
+6,Phone,Electronics, 3 ,"$800.00",4.2,Philadelphia
+7,Laptop, Electronics , 1 ,"$1,200.00",5.0,San Antonio
+8,Mouse, Accessories , 10 ,"$25.00",3.9,San Diego
+9,Keyboard,Accessories, 6 ,"$60.00",4.1,Dallas
+10,Tablet, Electronics , 2 ,"$350.50",None,San Jose
+11,Monitor,Electronics, 1 ,"$250.00",4.7,Austin
+12,Headphones, Accessories , 3 ,"$45.00",4.0,Jacksonville
+13,Laptop,Electronics, 2 ,"$1,200.00",4.6,Fort Worth
+14,Phone, Electronics , 4 ,"$800.00",missing,Columbus
+15,Mouse,Accessories, 8 ,"$25.00",4.3,San Francisco
+16,Keyboard, Accessories , 5 ,"$60.00",4.4,Charlotte
+17,Tablet,Electronics, 3 ,"$350.50",3.5,Indianapolis
+18,Monitor, Electronics , 2 ,"$250.00",N/A,Seattle
+19,Phone,Electronics, 1 ,"$800.00",4.9,Denver
+20,Laptop, Electronics , 1 ,"$1,200.00",None,Washington
+21,Headphones,Accessories, 5 ,"$45.00",4.2,Boston
+22,Mouse, Accessories , 12 ,"$25.00",4.0,El Paso
+23,Keyboard,Accessories, 4 ,"$60.00",3.8,Nashville
+24,Monitor, Electronics , 3 ,"$250.00",4.5,Detroit
+25,Tablet,Electronics, 2 ,"$350.50",missing,Oklahoma City
+26,Phone, Electronics , 6 ,"$800.00",4.7,Portland
+27,Laptop,Electronics, 2 ,"$1,200.00",4.8,Las Vegas
+28,Headphones, Accessories , 4 ,"$45.00",4.1,Memphis
+29,Mouse,Accessories, 7 ,"$25.00",None,Louisville
+30,Monitor, Electronics , 1 ,"$250.00",4.3,Baltimore

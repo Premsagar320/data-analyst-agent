@@ -1,4 +1,6 @@
-import os, re, subprocess, sys, tempfile, time
+import os
+import re
+import time
 from typing import TypedDict
 
 import pandas as pd
@@ -14,6 +16,11 @@ from tools import ANALYST_TOOLS, set_context
 MAX_RETRIES = 3
 
 
+def is_tools_mode() -> bool:
+    """Check if tool-calling mode is active via the USE_TOOLS environment variable."""
+    return os.environ.get("USE_TOOLS", "1").strip().lower() not in ("0", "false", "no")
+
+
 class AgentState(TypedDict):
     csv_path: str
     question: str
@@ -23,7 +30,8 @@ class AgentState(TypedDict):
     error: str
     retries: int
     answer: str
-    history: list  # each entry: {"code": str, "error": str}
+    history: list        # each entry: {"code": str, "error": str}
+    tool_calls: int     # total number of tool calls executed during this run
 
 
 def clean_code(text):
@@ -44,15 +52,14 @@ def clean_code(text):
 _TOOL_MAP = {t.name: t for t in ANALYST_TOOLS}
 
 
-def _run_tool_loop(llm_with_tools, messages: list, max_rounds: int = 5) -> str:
+def _run_tool_loop(llm_with_tools, messages: list, max_rounds: int = 5):
     """Drive a bind_tools ReAct loop until the model stops calling tools.
 
-    The LLM can call get_dataframe_summary or get_sample_rows any number of
-    times. Each tool result is appended as a ToolMessage and fed back so the
-    model can refine its understanding before writing the final code.
-
-    Returns the text content of the last AIMessage (the final code).
+    Returns (code_text, tool_call_count).
     """
+    total_tool_calls = 0
+    response = None
+
     for _ in range(max_rounds):
         response = llm_with_tools.invoke(messages)
         messages = messages + [response]
@@ -60,15 +67,15 @@ def _run_tool_loop(llm_with_tools, messages: list, max_rounds: int = 5) -> str:
         # No tool calls → model is done; extract text from content
         if not response.tool_calls:
             content = response.content
-            # content may be a list of blocks e.g. [{"type": "text", "text": "..."}]
             if isinstance(content, list):
                 content = "\n".join(
                     b.get("text", "") if isinstance(b, dict) else str(b)
                     for b in content
                 )
-            return str(content) if content else ""
+            return str(content) if content else "", total_tool_calls
 
         # Execute every tool the model requested and collect results
+        total_tool_calls += len(response.tool_calls)
         for tc in response.tool_calls:
             fn = _TOOL_MAP.get(tc["name"])
             try:
@@ -80,73 +87,115 @@ def _run_tool_loop(llm_with_tools, messages: list, max_rounds: int = 5) -> str:
             ]
 
     # Safety: return whatever the model last said if rounds exhausted
-    content = response.content
+    content = response.content if response else ""
     if isinstance(content, list):
         content = "\n".join(
             b.get("text", "") if isinstance(b, dict) else str(b) for b in content
         )
-    return str(content) if content else ""
+    return str(content) if content else "", total_tool_calls
 
 
 def inspect_node(state):
     df = pd.read_csv(state["csv_path"])
-    # Point the LangChain tools at the current CSV for this run.
+    # Point the LangChain tools at the current CSV for this run
     set_context(state["csv_path"])
-    return {"summary": summarize_df(df), "retries": 0, "error": "", "output": "", "history": []}
+    return {
+        "summary": summarize_df(df),
+        "retries": 0,
+        "error": "",
+        "output": "",
+        "history": [],
+        "tool_calls": 0,
+    }
 
 
 def generate_node(state):
-    llm_with_tools = get_chat_llm().bind_tools(ANALYST_TOOLS)
-    messages = [
-        SystemMessage("You are a helpful data analyst. "
-                      "Use the available tools to explore the dataset before writing code."),
-        HumanMessage(
-            f"Dataset info:\n{state['summary']}\n\n"
-            f"Question: {state['question']}\n\n"
-            f"Use get_dataframe_summary or get_sample_rows if you need to inspect "
-            f"column names or values. Then write pandas code that answers the question. "
-            f"A DataFrame named df is already loaded. Use print() for the result. "
-            f"Return only the final code, no explanation."
-        ),
-    ]
-    raw = _run_tool_loop(llm_with_tools, messages)
-    return {"code": clean_code(raw)}
+    if is_tools_mode():
+        llm_with_tools = get_chat_llm().bind_tools(ANALYST_TOOLS)
+        messages = [
+            SystemMessage("You are a helpful data analyst. "
+                          "Use the available tools to explore the dataset before writing code."),
+            HumanMessage(
+                f"Dataset info:\n{state['summary']}\n\n"
+                f"Question: {state['question']}\n\n"
+                f"Use get_dataframe_summary or get_sample_rows if you need to inspect "
+                f"column names or values. Then write pandas code that answers the question. "
+                f"A DataFrame named df is already loaded. Use print() for the result. "
+                f"Return only the final code, no explanation."
+            ),
+        ]
+        raw, calls = _run_tool_loop(llm_with_tools, messages)
+        return {"code": clean_code(raw), "tool_calls": calls}
+
+    # Fixed pipeline mode (USE_TOOLS=0)
+    prompt = f"""Dataset info:
+{state['summary']}
+
+Question: {state['question']}
+
+Write pandas code that answers the question. A DataFrame named df is already loaded.
+Use print() to show the final result. Return only code."""
+    return {"code": clean_code(ask_llm(prompt)), "tool_calls": 0}
 
 
 def fix_node(state):
-    # Record the current failed attempt before trying again.
-    updated_history = state["history"] + [{"code": state["code"], "error": state["error"]}]
-
-    # Build a section listing every prior failure so the LLM avoids them.
+    # Show PRIOR attempts only (history before the current failure) in the "MUST NOT be repeated" block
     prior_failures = ""
-    if updated_history:
+    if state["history"]:
         lines = ["The following fixes have already been tried and MUST NOT be repeated:\n"]
-        for i, entry in enumerate(updated_history, 1):
+        for i, entry in enumerate(state["history"], 1):
             lines.append(f"Attempt {i}:")
             lines.append(f"Code:\n{entry['code']}")
             lines.append(f"Error:\n{entry['error']}\n")
         prior_failures = "\n".join(lines)
 
-    llm_with_tools = get_chat_llm().bind_tools(ANALYST_TOOLS)
-    messages = [
-        SystemMessage("You are a helpful data analyst. "
-                      "Use the available tools to inspect the dataset before fixing code."),
-        HumanMessage(
-            f"Question: {state['question']}\n\n"
-            f"Dataset info:\n{state['summary']}\n\n"
-            f"{prior_failures}\n"
-            f"Your latest code:\n{state['code']}\n\n"
-            f"It failed with this error:\n{state['error']}\n\n"
-            f"Use get_dataframe_summary or get_sample_rows if you need to verify column "
-            f"names or values. Then fix the code. A DataFrame named df is already loaded. "
-            f"Return only the corrected code, no explanation."
-        ),
-    ]
-    raw = _run_tool_loop(llm_with_tools, messages)
+    # Now record current failed attempt into updated_history
+    updated_history = state["history"] + [{"code": state["code"], "error": state["error"]}]
+    prev_tool_calls = state.get("tool_calls", 0)
+
+    if is_tools_mode():
+        llm_with_tools = get_chat_llm().bind_tools(ANALYST_TOOLS)
+        messages = [
+            SystemMessage("You are a helpful data analyst. "
+                          "Use the available tools to inspect the dataset before fixing code."),
+            HumanMessage(
+                f"Question: {state['question']}\n\n"
+                f"Dataset info:\n{state['summary']}\n\n"
+                f"{prior_failures}\n"
+                f"Your latest code:\n{state['code']}\n\n"
+                f"It failed with this error:\n{state['error']}\n\n"
+                f"Use get_dataframe_summary or get_sample_rows if you need to verify column "
+                f"names or values. Then fix the code. A DataFrame named df is already loaded. "
+                f"Return only the corrected code, no explanation."
+            ),
+        ]
+        raw, new_calls = _run_tool_loop(llm_with_tools, messages)
+        return {
+            "code": clean_code(raw),
+            "retries": state["retries"] + 1,
+            "history": updated_history,
+            "tool_calls": prev_tool_calls + new_calls,
+        }
+
+    # Fixed pipeline mode (USE_TOOLS=0)
+    prompt = f"""Question: {state['question']}
+
+Dataset info:
+{state['summary']}
+
+{prior_failures}
+Your latest code:
+{state['code']}
+
+It failed with this error:
+{state['error']}
+
+Fix the code. A DataFrame named df is already loaded. Return only code."""
     return {
-        "code": clean_code(raw),
+        "code": clean_code(ask_llm(prompt)),
         "retries": state["retries"] + 1,
         "history": updated_history,
+        "tool_calls": prev_tool_calls,
     }
 
 
@@ -205,8 +254,10 @@ class _LoggedApp:
         t0 = time.perf_counter()
         result = _compiled_app.invoke(inputs, **kwargs)
         elapsed = time.perf_counter() - t0
+        mode = "tools" if is_tools_mode() else "fixed"
         log_run(
             model=MODEL,
+            mode=mode,
             question=inputs.get("question", ""),
             retries=result.get("retries", 0),
             seconds=elapsed,
@@ -227,3 +278,4 @@ if __name__ == "__main__":
     print("\nOUTPUT:\n", result["output"])
     print("\nANSWER:\n", result["answer"])
     print("\nRETRIES USED:", result["retries"])
+    print("\nTOOL CALLS:", result.get("tool_calls", 0))

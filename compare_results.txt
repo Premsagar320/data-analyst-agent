@@ -1,0 +1,73 @@
+================================================================================
+BENCHMARK COMPARISON: Model-Chosen Tool Loop vs. Fixed Pipeline
+Total test cases: 46 across 3 suites (basic, hard, titanic)
+================================================================================
+
+--- Suite: BASIC (data/sales.csv) ---
+[1/46] fixed | PASS |  2.35s | retries=0 | tools=0 | How many orders are there in total?
+[2/46] tools | PASS |  5.00s | retries=0 | tools=1 | How many orders are there in total?
+[3/46] fixed | PASS |  2.68s | retries=0 | tools=0 | Which region has the highest total revenue? R
+[4/46] tools | PASS | 21.06s | retries=0 | tools=1 | Which region has the highest total revenue? R
+[5/46] fixed | PASS |  7.70s | retries=0 | tools=0 | What is the total revenue across all orders? 
+[6/46] tools | PASS |  4.04s | retries=0 | tools=1 | What is the total revenue across all orders? 
+[7/46] fixed | PASS |  2.40s | retries=0 | tools=0 | Which product has the highest total revenue? 
+[8/46] tools | PASS |  3.86s | retries=0 | tools=1 | Which product has the highest total revenue? 
+[9/46] fixed | PASS |  3.41s | retries=0 | tools=0 | What is the average quantity per order?
+[10/46] tools | PASS |  3.68s | retries=0 | tools=1 | What is the average quantity per order?
+[11/46] fixed | PASS |  3.64s | retries=0 | tools=0 | How many orders came from the East region?
+[12/46] tools | PASS | 14.58s | retries=0 | tools=1 | How many orders came from the East region?
+[llm] busy, retrying in 10s (attempt 1/6)
+[llm] busy, retrying in 20s (attempt 2/6)
+[13/46] fixed | PASS | 33.23s | retries=0 | tools=0 | What is the total revenue for the North regio
+[14/46] tools | PASS |  3.65s | retries=0 | tools=1 | What is the total revenue for the North regio
+[15/46] fixed | PASS |  2.67s | retries=0 | tools=0 | What is the total revenue in March 2026? Reve
+[16/46] tools | PASS | 13.94s | retries=0 | tools=1 | What is the total revenue in March 2026? Reve
+[17/46] fixed | PASS |  9.66s | retries=0 | tools=0 | What is the highest price in the data?
+[18/46] tools | PASS |  5.94s | retries=0 | tools=1 | What is the highest price in the data?
+
+--- Suite: HARD (data/sales.csv) ---
+[19/46] fixed | PASS |  2.98s | retries=0 | tools=0 | How many orders have quantity greater than 3?
+[20/46] tools | PASS |  4.42s | retries=0 | tools=1 | How many orders have quantity greater than 3?
+[21/46] fixed | PASS |  2.38s | retries=0 | tools=0 | Which region has the lowest total revenue? Re
+[22/46] tools | PASS |  3.76s | retries=0 | tools=1 | Which region has the lowest total revenue? Re
+[23/46] fixed | PASS |  3.74s | retries=0 | tools=0 | What is the average revenue per order in the 
+[24/46] tools | PASS |  8.76s | retries=0 | tools=1 | What is the average revenue per order in the 
+[llm] busy, retrying in 10s (attempt 1/6)
+[llm] busy, retrying in 20s (attempt 2/6)
+[25/46] fixed | PASS | 36.98s | retries=0 | tools=0 | What is the total revenue from Phone orders i
+[26/46] tools | PASS |  4.37s | retries=0 | tools=1 | What is the total revenue from Phone orders i
+
+--- Suite: TITANIC (data/titanic.csv) ---
+[27/46] fixed | PASS |  2.38s | retries=0 | tools=0 | How many passengers survived?
+[28/46] tools | PASS |  3.65s | retries=0 | tools=1 | How many passengers survived?
+[29/46] fixed | PASS |  6.54s | retries=0 | tools=0 | What is the average age of the passengers?
+[30/46] tools | PASS | 12.60s | retries=0 | tools=1 | What is the average age of the passengers?
+[31/46] fixed | PASS |  2.79s | retries=0 | tools=0 | How many passengers have a missing Age value?
+[32/46] tools | PASS |  5.79s | retries=0 | tools=1 | How many passengers have a missing Age value?
+[33/46] fixed | PASS |  2.83s | retries=0 | tools=0 | What percentage of female passengers survived
+[34/46] tools | PASS |  3.83s | retries=0 | tools=1 | What percentage of female passengers survived
+[35/46] fixed | PASS |  2.60s | retries=0 | tools=0 | What percentage of male passengers survived?
+[36/46] tools | PASS |  5.04s | retries=0 | tools=1 | What percentage of male passengers survived?
+[37/46] fixed | PASS |  2.10s | retries=0 | tools=0 | How many passengers are in third class?
+[38/46] tools | PASS | 11.82s | retries=0 | tools=1 | How many passengers are in third class?
+[llm] busy, retrying in 10s (attempt 1/6)
+[llm] busy, retrying in 20s (attempt 2/6)
+[39/46] fixed | PASS | 33.00s | retries=0 | tools=0 | How many passengers embarked from Southampton
+[40/46] tools | PASS |  3.99s | retries=0 | tools=1 | How many passengers embarked from Southampton
+[41/46] fixed | PASS |  2.64s | retries=0 | tools=0 | How many passengers have a missing Cabin valu
+[42/46] tools | PASS |  4.80s | retries=0 | tools=1 | How many passengers have a missing Cabin valu
+[43/46] fixed | PASS | 12.82s | retries=0 | tools=0 | What is the age of the oldest passenger?
+[44/46] tools | PASS | 10.37s | retries=0 | tools=1 | What is the age of the oldest passenger?
+[45/46] fixed | PASS |  2.36s | retries=0 | tools=0 | What is the average fare paid by first class 
+[46/46] tools | PASS |  3.97s | retries=0 | tools=1 | What is the average fare paid by first class 
+
+================================================================================
+EMPIRICAL COMPARISON SUMMARY TABLE
+================================================================================
+Mode     | Accuracy     | Mean (s)   | Median (s) | Mean Retries  | Mean Tools
+------------------------------------------------------------------------------
+fixed    | 23/23 (100.0%) |       8.00 |       2.83 |          0.00 |       0.00
+tools    | 23/23 (100.0%) |       7.08 |       4.80 |          0.00 |       1.00
+================================================================================
+Raw data saved to: compare_results.csv
+Summary log saved to: compare_results.txt
