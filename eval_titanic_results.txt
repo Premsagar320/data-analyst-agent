@@ -1,0 +1,12 @@
+[PASS] retries=0 | How many passengers survived?
+[PASS] retries=0 | What is the average age of the passengers?
+[PASS] retries=0 | How many passengers have a missing Age value?
+[PASS] retries=0 | What percentage of female passengers survived?
+[PASS] retries=0 | What percentage of male passengers survived?
+[PASS] retries=0 | How many passengers are in third class?
+[PASS] retries=0 | How many passengers embarked from Southampton (S)?
+[PASS] retries=0 | How many passengers have a missing Cabin value?
+[PASS] retries=0 | What is the age of the oldest passenger?
+[PASS] retries=0 | What is the average fare paid by first class passengers?
+
+Score: 10/10

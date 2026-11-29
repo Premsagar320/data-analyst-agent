@@ -12,7 +12,7 @@ agent.py) so the tools know which file to load.
 """
 
 import pandas as pd
-from langchain.tools import tool
+from langchain_core.tools import tool
 
 # ---------------------------------------------------------------------------
 # Shared context – set by agent.py before each LLM call

@@ -28,6 +28,14 @@ class AgentState(TypedDict):
 
 def clean_code(text):
     """Remove markdown fences the LLM adds around code."""
+    # content from bind_tools responses can be a list of blocks; flatten to str
+    if not isinstance(text, str):
+        if isinstance(text, list):
+            text = "\n".join(
+                b.get("text", "") if isinstance(b, dict) else str(b) for b in text
+            )
+        else:
+            text = str(text) if text else ""
     match = re.search(r"```(?:python)?\n(.*?)```", text, re.DOTALL)
     return (match.group(1) if match else text).strip()
 
@@ -49,9 +57,16 @@ def _run_tool_loop(llm_with_tools, messages: list, max_rounds: int = 5) -> str:
         response = llm_with_tools.invoke(messages)
         messages = messages + [response]
 
-        # No tool calls → model is done; return its text output
+        # No tool calls → model is done; extract text from content
         if not response.tool_calls:
-            return response.content or ""
+            content = response.content
+            # content may be a list of blocks e.g. [{"type": "text", "text": "..."}]
+            if isinstance(content, list):
+                content = "\n".join(
+                    b.get("text", "") if isinstance(b, dict) else str(b)
+                    for b in content
+                )
+            return str(content) if content else ""
 
         # Execute every tool the model requested and collect results
         for tc in response.tool_calls:
@@ -65,7 +80,12 @@ def _run_tool_loop(llm_with_tools, messages: list, max_rounds: int = 5) -> str:
             ]
 
     # Safety: return whatever the model last said if rounds exhausted
-    return response.content or ""
+    content = response.content
+    if isinstance(content, list):
+        content = "\n".join(
+            b.get("text", "") if isinstance(b, dict) else str(b) for b in content
+        )
+    return str(content) if content else ""
 
 
 def inspect_node(state):
